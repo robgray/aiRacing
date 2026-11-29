@@ -1,4 +1,4 @@
-﻿namespace Core.Domain.Models.Configurations;
+﻿namespace Ragged.AiRacing.Core.Domain.Models.Configurations;
 
 using Microsoft.EntityFrameworkCore.Metadata.Builders;
 

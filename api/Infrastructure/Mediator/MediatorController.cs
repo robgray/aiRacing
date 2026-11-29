@@ -1,13 +1,12 @@
-﻿namespace Api.Features.Shared;
+﻿namespace Ragged.AiRacing.Api.Infrastructure.Mediator;
 
 using System;
 using System.Threading.Tasks;
 using AutoMapper;
-using Core.Extensions;
-using Core.Infrastructure.Mediator;
-using Infrastructure.Mediator;
 using MediatR;
 using Microsoft.AspNetCore.Mvc;
+using Ragged.AiRacing.Core.Extensions;
+using Ragged.AiRacing.Core.Infrastructure.Mediator;
 
 public class MediatorController(ISender sender, IMapper mapper) : ControllerBase
 {

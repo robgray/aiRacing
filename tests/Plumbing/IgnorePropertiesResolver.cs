@@ -1,4 +1,4 @@
-﻿namespace Tests.Plumbing;
+﻿namespace Ragged.AiRacing.Tests.Plumbing;
 
 using System.Collections.Generic;
 using System.Reflection;

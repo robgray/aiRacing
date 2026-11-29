@@ -1,6 +1,6 @@
-﻿using System;
+﻿namespace Ragged.AiRacing.Core.Infrastructure.Mediator;
 
-namespace Core.Infrastructure.Mediator;
+using System;
 
 [AttributeUsage(AttributeTargets.Class)]
 public class DoNotLogAttribute : Attribute { }

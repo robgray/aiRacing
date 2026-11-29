@@ -1,17 +1,17 @@
-﻿namespace Api.Features.Example.v1;
+﻿namespace Ragged.AiRacing.Api.Features.Example.v1;
 
 using System;
 using System.Threading.Tasks;
-using Api.Features.Example.v1.Models;
-using Api.Features.Shared;
 using AutoMapper;
-using Core.Domain.Commands.Example;
-using Core.Domain.Models;
-using Core.Domain.Queries.Example;
-using Core.Domain.Queries.Shared;
 using MediatR;
 using Microsoft.AspNetCore.Http;
 using Microsoft.AspNetCore.Mvc;
+using Ragged.AiRacing.Api.Features.Example.v1.Models;
+using Ragged.AiRacing.Api.Infrastructure.Mediator;
+using Ragged.AiRacing.Core.Domain.Commands.Example;
+using Ragged.AiRacing.Core.Domain.Models;
+using Ragged.AiRacing.Core.Domain.Queries.Example;
+using Ragged.AiRacing.Core.Domain.Queries.Shared;
 
 [ApiController]
 [Route("v1/[controller]")]

@@ -1,15 +1,13 @@
-using Core.Infrastructure.Logging;
-
-namespace Api;
+namespace Ragged.AiRacing.Api;
 
 using System;
 using System.Globalization;
-using System.Runtime.Serialization;
 using System.Threading.Tasks;
 using Microsoft.AspNetCore.Hosting;
 using Microsoft.Extensions.Configuration;
 using Microsoft.Extensions.Hosting;
 using Microsoft.Extensions.Logging;
+using Ragged.AiRacing.Core.Infrastructure.Logging;
 using Serilog;
 using Serilog.Events;
 

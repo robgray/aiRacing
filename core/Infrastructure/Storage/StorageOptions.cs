@@ -1,4 +1,4 @@
-﻿namespace Core.Infrastructure.Storage;
+﻿namespace Ragged.AiRacing.Core.Infrastructure.Storage;
 
 public class StorageOptions
 {

@@ -1,10 +1,10 @@
-﻿namespace Core.Infrastructure.Mediator;
+﻿namespace Ragged.AiRacing.Core.Infrastructure.Mediator;
 
+#nullable disable
 using System;
 using System.Collections.Generic;
 using System.Text.Json.Serialization;
 
-#nullable disable
 public class Result<T> : IResult
     {
         protected  Result() { }

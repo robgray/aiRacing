@@ -1,8 +1,8 @@
-﻿namespace Core.Domain.Models.Configurations;
+﻿namespace Ragged.AiRacing.Core.Domain.Models.Configurations;
 
-using Core.Infrastructure.Database;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.EntityFrameworkCore.Metadata.Builders;
+using Ragged.AiRacing.Core.Infrastructure.Database;
 
 public abstract class AuditableConfiguration<T> : IEntityTypeConfiguration<T>
     where T : class, IAuditable

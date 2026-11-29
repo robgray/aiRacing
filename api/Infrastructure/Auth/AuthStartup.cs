@@ -1,7 +1,7 @@
-﻿using Microsoft.AspNetCore.Builder;
-using Microsoft.Extensions.DependencyInjection;
+﻿namespace Ragged.AiRacing.Api.Infrastructure.Auth;
 
-namespace Api.Infrastructure.Auth;
+using Microsoft.AspNetCore.Builder;
+using Microsoft.Extensions.DependencyInjection;
 
 public static class AuthStartup
 {

@@ -1,4 +1,4 @@
-﻿namespace Api.Infrastructure.Mediator;
+﻿namespace Ragged.AiRacing.Api.Infrastructure.Mediator;
 
 using System;
 using Microsoft.AspNetCore.Mvc;

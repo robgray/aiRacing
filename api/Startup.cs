@@ -1,27 +1,27 @@
-namespace Api;
+namespace Ragged.AiRacing.Api;
 
 using System;
-using Api.Infrastructure.Auth;
-using Api.Infrastructure.Controllers;
-using Api.Infrastructure.Cors;
-using Api.Infrastructure.Hangfire;
-using Api.Infrastructure.HealthChecks;
-using Api.Infrastructure.Options;
-using Api.Infrastructure.Swagger;
-using Api.Infrastructure.User;
-using Api.Infrastructure.Validation;
-using Core.Infrastructure.Caching;
-using Core.Infrastructure.Database;
-using Core.Infrastructure.KeyVault;
-using Core.Infrastructure.MappingLibrary;
-using Core.Infrastructure.Mediator;
-using Core.Infrastructure.Messaging;
-using Core.Infrastructure.Storage;
 using Microsoft.AspNetCore.Builder;
 using Microsoft.AspNetCore.Hosting;
 using Microsoft.Extensions.Configuration;
 using Microsoft.Extensions.DependencyInjection;
 using Microsoft.Extensions.Hosting;
+using Ragged.AiRacing.Api.Infrastructure.ApiDocumentation;
+using Ragged.AiRacing.Api.Infrastructure.Auth;
+using Ragged.AiRacing.Api.Infrastructure.Controllers;
+using Ragged.AiRacing.Api.Infrastructure.Cors;
+using Ragged.AiRacing.Api.Infrastructure.Hangfire;
+using Ragged.AiRacing.Api.Infrastructure.HealthChecks;
+using Ragged.AiRacing.Api.Infrastructure.Options;
+using Ragged.AiRacing.Api.Infrastructure.User;
+using Ragged.AiRacing.Api.Infrastructure.Validation;
+using Ragged.AiRacing.Core.Infrastructure.Caching;
+using Ragged.AiRacing.Core.Infrastructure.Database;
+using Ragged.AiRacing.Core.Infrastructure.KeyVault;
+using Ragged.AiRacing.Core.Infrastructure.MappingLibrary;
+using Ragged.AiRacing.Core.Infrastructure.Mediator;
+using Ragged.AiRacing.Core.Infrastructure.Messaging;
+using Ragged.AiRacing.Core.Infrastructure.Storage;
 using Serilog;
 
 public class Startup
@@ -44,12 +44,16 @@ public class Startup
     public void ConfigureServices(IServiceCollection services)
     {
         OptionsProvider = services.AddCustomOptions(Configuration);
+        var applicationInsightsOptions = OptionsProvider.GetOptions<ApplicationInsightsOptions>();
 
         services.AddSingleton(TimeProvider.System);
 
         services.AddLogging();
 
-        services.AddApplicationInsightsTelemetry();
+        if (!string.IsNullOrEmpty(applicationInsightsOptions.ConnectionString))
+        {
+            services.AddApplicationInsightsTelemetry();
+        }
 
         services.AddCustomCors(Configuration);
 
@@ -57,7 +61,7 @@ public class Startup
 
         services.AddCustomValidation();
 
-        services.AddCustomSwagger();
+        services.AddCustomOpenApi();
 
         services.AddCustomAuth();
 
@@ -91,8 +95,6 @@ public class Startup
         if (env.IsDevelopment())
         {
             app.UseDeveloperExceptionPage();
-
-            app.UseCustomSwagger();
         }
 
         app.UseRouting();
@@ -108,6 +110,14 @@ public class Startup
 
         app.UseCustomHangfire(env, authenticationOptions);
 
-        app.UseEndpoints(endpoints => { endpoints.MapControllers(); });
+        app.UseEndpoints(endpoints =>
+        {
+            if (env.IsDevelopment())
+            {
+                endpoints.MapCustomApiDocumentation();
+            }
+
+            endpoints.MapControllers();
+        });
     }
 }

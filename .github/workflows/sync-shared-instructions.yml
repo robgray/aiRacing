@@ -1,0 +1,147 @@
+name: Sync Shared Instructions
+
+# Propagates the files in .github/instructions to every Eir API repository by
+# opening (or updating) a pull request that mirrors them into
+# .github/instructions/shared in each target repository.
+
+on:
+  push:
+    branches: [ main ]
+    paths:
+      - '.github/instructions/**'
+      - '!.github/instructions/shared/**'
+  workflow_dispatch:
+
+concurrency:
+  group: ${{ github.workflow }}
+  cancel-in-progress: true
+
+permissions:
+  contents: read
+
+env:
+  SOURCE_DIR: .github/instructions
+  TARGET_DIR: .github/instructions/shared
+  SYNC_BRANCH: chore/sync-shared-instructions
+  REPO_PREFIX: vald-api
+  OWNER_PROPERTY: RepositoryOwner
+  OWNER_VALUE: Eir
+
+jobs:
+  discover:
+    name: Discover Eir API repositories 🔎
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    outputs:
+      repositories: ${{ steps.find.outputs.repositories }}
+
+    steps:
+      - name: Find repositories
+        id: find
+        shell: bash
+        env:
+          GH_TOKEN: ${{ secrets.VALD_SHARED_INSTRUCTIONS_SYNC_TOKEN }}
+          ORG: ${{ github.repository_owner }}
+          SELF: ${{ github.event.repository.name }}
+        run: |
+          set -euo pipefail
+
+          # Repositories whose custom property matches (handles single and multi-select values).
+          gh api --paginate "orgs/$ORG/properties/values" --jq '
+            .[]
+            | select(.repository_name | startswith(env.REPO_PREFIX))
+            | select(any(.properties[];
+                .property_name == env.OWNER_PROPERTY
+                and (([.value] | flatten | index(env.OWNER_VALUE)) != null)))
+            | .repository_name' | sort -u > matched.txt
+
+          # Exclude archived repositories and this (source) repository.
+          gh repo list "$ORG" --no-archived --limit 5000 --json name --jq '.[].name' \
+            | sort -u > active.txt
+          comm -12 matched.txt active.txt | grep -vxF "$SELF" > targets.txt || true
+
+          echo "Target repositories:"
+          cat targets.txt
+
+          echo "repositories=$(jq -R -s -c 'split("\n") | map(select(length > 0))' targets.txt)" >> "$GITHUB_OUTPUT"
+
+  sync:
+    name: Sync ${{ matrix.repository }} 📤
+    needs: discover
+    if: needs.discover.outputs.repositories != '[]'
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+
+    strategy:
+      fail-fast: false
+      max-parallel: 5
+      matrix:
+        repository: ${{ fromJSON(needs.discover.outputs.repositories) }}
+
+    steps:
+      - name: Checkout source 🛒
+        uses: actions/checkout@v4
+        with:
+          path: source
+          sparse-checkout: ${{ env.SOURCE_DIR }}
+
+      - name: Checkout ${{ matrix.repository }} 🛒
+        uses: actions/checkout@v4
+        with:
+          repository: ${{ github.repository_owner }}/${{ matrix.repository }}
+          token: ${{ secrets.VALD_SHARED_INSTRUCTIONS_SYNC_TOKEN }}
+          path: target
+
+      - name: Copy instructions and open pull request
+        shell: bash
+        working-directory: target
+        env:
+          GH_TOKEN: ${{ secrets.VALD_SHARED_INSTRUCTIONS_SYNC_TOKEN }}
+          TARGET_REPO: ${{ github.repository_owner }}/${{ matrix.repository }}
+          SOURCE_URL: ${{ github.server_url }}/${{ github.repository }}/tree/${{ github.sha }}/.github/instructions
+          SOURCE_REF: ${{ github.repository }}@${{ github.sha }}
+        run: |
+          set -euo pipefail
+
+          default_branch=$(git rev-parse --abbrev-ref HEAD)
+          git switch -C "$SYNC_BRANCH"
+
+          # Mirror the source files; creates the shared folder if it does not exist.
+          rm -rf "$TARGET_DIR"
+          mkdir -p "$TARGET_DIR"
+          cp -a "../source/$SOURCE_DIR/." "$TARGET_DIR/"
+          rm -rf "$TARGET_DIR/shared"
+
+          git add -A "$TARGET_DIR"
+          open_pr=$(gh pr list --repo "$TARGET_REPO" --head "$SYNC_BRANCH" --state open \
+            --json number --jq '.[0].number // empty')
+
+          if git diff --cached --quiet; then
+            echo "Shared instructions already up to date in $TARGET_REPO."
+            if [ -n "$open_pr" ]; then
+              gh pr close "$open_pr" --repo "$TARGET_REPO" --delete-branch \
+                --comment "Closing: $default_branch already matches $SOURCE_REF."
+            fi
+            exit 0
+          fi
+
+          git config user.name "github-actions[bot]"
+          git config user.email "41898283+github-actions[bot]@users.noreply.github.com"
+          git commit -m "chore: sync shared instructions from $SOURCE_REF"
+          git push --force origin "$SYNC_BRANCH"
+
+          title="chore: sync shared Eir instructions"
+          body=$(cat <<EOF
+          Syncs \`$TARGET_DIR\` with the shared instructions in [\`$SOURCE_REF\`]($SOURCE_URL).
+
+          This folder is managed by the **${GITHUB_WORKFLOW}** workflow in \`${GITHUB_REPOSITORY}\`. Make changes there, not here — edits to this folder will be overwritten.
+          EOF
+          )
+
+          if [ -n "$open_pr" ]; then
+            gh pr edit "$open_pr" --repo "$TARGET_REPO" --title "$title" --body "$body"
+            echo "Updated PR #$open_pr in $TARGET_REPO"
+          else
+            gh pr create --repo "$TARGET_REPO" --base "$default_branch" --head "$SYNC_BRANCH" \
+              --title "$title" --body "$body"
+          fi

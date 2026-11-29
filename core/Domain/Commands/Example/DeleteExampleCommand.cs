@@ -1,11 +1,11 @@
-﻿namespace Core.Domain.Commands.Example;
+﻿namespace Ragged.AiRacing.Core.Domain.Commands.Example;
 
 using System;
 using System.Threading;
 using System.Threading.Tasks;
-using Core.Infrastructure.Database;
-using Infrastructure.Mediator;
 using Microsoft.EntityFrameworkCore;
+using Ragged.AiRacing.Core.Infrastructure.Database;
+using Ragged.AiRacing.Core.Infrastructure.Mediator;
 
 public static class DeleteExample
 {

@@ -1,4 +1,4 @@
-﻿namespace Core.Extensions;
+﻿namespace Ragged.AiRacing.Core.Extensions;
 
 using System.Globalization;
 using System.Text;

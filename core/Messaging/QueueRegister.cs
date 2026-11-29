@@ -1,4 +1,4 @@
-﻿namespace Core.Messaging;
+﻿namespace Ragged.AiRacing.Core.Messaging;
 
 public class QueueRegister
 {

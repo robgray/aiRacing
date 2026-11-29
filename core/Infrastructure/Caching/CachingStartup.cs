@@ -1,4 +1,4 @@
-﻿namespace Core.Infrastructure.Caching;
+﻿namespace Ragged.AiRacing.Core.Infrastructure.Caching;
 
 using Microsoft.Extensions.DependencyInjection;
 

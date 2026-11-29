@@ -1,4 +1,4 @@
-﻿namespace Api.Infrastructure.HealthChecks;
+﻿namespace Ragged.AiRacing.Api.Infrastructure.HealthChecks;
 
 using System.Threading.Tasks;
 using Microsoft.AspNetCore.Builder;

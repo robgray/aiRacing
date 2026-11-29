@@ -1,8 +1,8 @@
-﻿using Core.Messaging;
+﻿namespace Ragged.AiRacing.Core.Infrastructure.Messaging;
+
 using Microsoft.Extensions.Configuration;
 using Microsoft.Extensions.DependencyInjection;
-
-namespace Core.Infrastructure.Messaging;
+using Ragged.AiRacing.Core.Messaging;
 
 public static class MessagingStartup
 {

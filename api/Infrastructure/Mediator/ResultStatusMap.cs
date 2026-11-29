@@ -1,14 +1,14 @@
-﻿namespace Api.Infrastructure.Mediator;
+﻿namespace Ragged.AiRacing.Api.Infrastructure.Mediator;
 
+#nullable disable
 using System;
 using System.Collections.Generic;
 using System.Linq;
 using System.Net;
 using System.Text;
-using Core.Infrastructure.Mediator;
 using Microsoft.AspNetCore.Mvc;
+using Ragged.AiRacing.Core.Infrastructure.Mediator;
 
-#nullable disable
 /// <summary>
 /// A map of <see cref="ResultStatus"/>es to <see cref="HttpStatusCode"/>s combined with other configuration
 /// </summary>

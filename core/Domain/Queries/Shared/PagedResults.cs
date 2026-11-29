@@ -1,6 +1,4 @@
-﻿namespace Core.Domain.Queries.Shared;
-
-using System;
+﻿namespace Ragged.AiRacing.Core.Domain.Queries.Shared;
 
 public class PagedResults<T>
 {

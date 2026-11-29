@@ -1,8 +1,8 @@
-﻿using Microsoft.AspNetCore.Builder;
+﻿namespace Ragged.AiRacing.Api.Infrastructure.Cors;
+
+using Microsoft.AspNetCore.Builder;
 using Microsoft.Extensions.Configuration;
 using Microsoft.Extensions.DependencyInjection;
-
-namespace Api.Infrastructure.Cors;
 
 public static class CorsStartup
 {

@@ -14,3 +14,4 @@ This project is a template for the backend services of a web based application.
 1. Create `appsettings.Development.json` files in API and migrations projects (copy from `appsettings.json`)
 2. Open solution 
 3. Run the api project
+4. In Development, open the Scalar API reference at the root URL; the OpenAPI document is available at `/openapi/v1.json`.

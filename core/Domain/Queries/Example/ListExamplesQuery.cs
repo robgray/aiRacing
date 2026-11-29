@@ -1,13 +1,13 @@
-﻿namespace Core.Domain.Queries.Example;
+﻿namespace Ragged.AiRacing.Core.Domain.Queries.Example;
 
 using System.Linq;
 using System.Threading;
 using System.Threading.Tasks;
-using Infrastructure.Database;
-using Infrastructure.Mediator;
 using Microsoft.EntityFrameworkCore;
-using Models;
-using Shared;
+using Ragged.AiRacing.Core.Domain.Models;
+using Ragged.AiRacing.Core.Domain.Queries.Shared;
+using Ragged.AiRacing.Core.Infrastructure.Database;
+using Ragged.AiRacing.Core.Infrastructure.Mediator;
 
 public static class ListExamples
 {

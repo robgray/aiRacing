@@ -1,14 +1,13 @@
-﻿namespace Core.Domain.Commands.Example;
+﻿namespace Ragged.AiRacing.Core.Domain.Commands.Example;
 
 using System;
 using System.Linq;
 using System.Threading;
 using System.Threading.Tasks;
-using Core.Infrastructure.Database;
 using FluentValidation;
-using Infrastructure.Mediator;
-using Models;
-using Serilog;
+using Ragged.AiRacing.Core.Domain.Models;
+using Ragged.AiRacing.Core.Infrastructure.Database;
+using Ragged.AiRacing.Core.Infrastructure.Mediator;
 
 public static class CreateExample
 {

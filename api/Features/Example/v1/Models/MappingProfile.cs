@@ -1,11 +1,11 @@
-﻿namespace Api.Features.Example.v1.Models;
+﻿namespace Ragged.AiRacing.Api.Features.Example.v1.Models;
 
 using System;
 using AutoMapper;
-using Core.Domain.Commands.Example;
-using Core.Domain.Models;
-using Core.Domain.Queries.Example;
-using Core.Domain.Queries.Shared;
+using Ragged.AiRacing.Core.Domain.Commands.Example;
+using Ragged.AiRacing.Core.Domain.Models;
+using Ragged.AiRacing.Core.Domain.Queries.Example;
+using Ragged.AiRacing.Core.Domain.Queries.Shared;
 
 public class MappingProfile : Profile
 {

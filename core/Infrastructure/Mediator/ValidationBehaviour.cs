@@ -1,11 +1,11 @@
-﻿using System;
+﻿namespace Ragged.AiRacing.Core.Infrastructure.Mediator;
+
+using System;
 using System.Threading;
 using System.Threading.Tasks;
 using FluentValidation;
 using MediatR;
 using Microsoft.Extensions.DependencyInjection;
-
-namespace Core.Infrastructure.Mediator;
 
 public class ValidationBehaviour<TRequest, TResponse> : IPipelineBehavior<TRequest, TResponse>
     where TRequest : MediatR.IRequest<TResponse>

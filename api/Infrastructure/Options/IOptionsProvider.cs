@@ -1,4 +1,4 @@
-﻿namespace Api.Infrastructure.Options;
+﻿namespace Ragged.AiRacing.Api.Infrastructure.Options;
 
 public interface IOptionsProvider
 {

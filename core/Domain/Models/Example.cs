@@ -1,7 +1,7 @@
-﻿namespace Core.Domain.Models;
+﻿namespace Ragged.AiRacing.Core.Domain.Models;
 
 using System;
-using Core.Infrastructure.Database;
+using Ragged.AiRacing.Core.Infrastructure.Database;
 
 public class Example : IAuditable
 {

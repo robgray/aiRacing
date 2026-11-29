@@ -1,6 +1,6 @@
-﻿namespace Api.Infrastructure.User;
+﻿namespace Ragged.AiRacing.Api.Infrastructure.User;
 
-using Core.Infrastructure.User;
+using Ragged.AiRacing.Core.Infrastructure.User;
 
 public class SystemContext : IUserContext
 {

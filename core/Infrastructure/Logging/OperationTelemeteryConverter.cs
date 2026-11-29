@@ -1,10 +1,10 @@
-﻿using System;
+﻿namespace Ragged.AiRacing.Core.Infrastructure.Logging;
+
+using System;
 using System.Collections.Generic;
 using Microsoft.ApplicationInsights.Channel;
 using Serilog.Events;
 using Serilog.Sinks.ApplicationInsights.TelemetryConverters;
-
-namespace Core.Infrastructure.Logging;
 
 public class OperationTelemetryConverter : TraceTelemetryConverter
 {

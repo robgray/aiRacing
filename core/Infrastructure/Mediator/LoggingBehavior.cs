@@ -1,14 +1,14 @@
-﻿using System;
+﻿namespace Ragged.AiRacing.Core.Infrastructure.Mediator;
+
+using System;
 using System.Diagnostics;
 using System.Threading;
 using System.Threading.Tasks;
-using Core.Extensions;
 using FluentValidation;
 using MediatR;
+using Ragged.AiRacing.Core.Extensions;
 using Serilog;
 using Serilog.Events;
-
-namespace Core.Infrastructure.Mediator;
 
 public class LoggingBehavior<TRequest, TResponse> : IPipelineBehavior<TRequest, TResponse>
     where TRequest : IRequest<TResponse>

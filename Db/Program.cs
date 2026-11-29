@@ -6,9 +6,9 @@ using System.Reflection;
 using Microsoft.Extensions.Configuration;
 using Microsoft.Extensions.DependencyInjection;
 using Microsoft.Extensions.Hosting;
+using Ragged.AiRacing.Db;
 using Serilog;
 using Serilog.Sinks.SystemConsole.Themes;
-using Vald.TeleHab.Library.DatabaseUpdater;
 
 var appConfiguration = new ConfigurationBuilder()
     .AddUserSecrets<Program>()

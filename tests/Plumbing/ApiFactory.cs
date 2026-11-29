@@ -1,25 +1,30 @@
-﻿namespace Tests.Plumbing;
+﻿namespace Ragged.AiRacing.Tests.Plumbing;
 
 using System;
+using System.Collections.Generic;
 using System.IdentityModel.Tokens.Jwt;
-using System.Linq;
 using System.Security.Claims;
 using System.Text;
-using Api;
-using Core.Infrastructure.Database;
 using Flurl.Http;
+using Hangfire;
+using Hangfire.InMemory;
+using Microsoft.ApplicationInsights.Extensibility;
 using Microsoft.AspNetCore.Authentication.JwtBearer;
 using Microsoft.AspNetCore.Hosting;
 using Microsoft.AspNetCore.Mvc.Testing;
 using Microsoft.AspNetCore.TestHost;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.EntityFrameworkCore.Diagnostics;
+using Microsoft.EntityFrameworkCore.Infrastructure;
+using Microsoft.Extensions.Configuration;
 using Microsoft.Extensions.DependencyInjection;
 using Microsoft.Extensions.DependencyInjection.Extensions;
 using Microsoft.Extensions.Hosting;
 using Microsoft.Extensions.Logging;
 using Microsoft.Extensions.Options;
 using Microsoft.IdentityModel.Tokens;
+using Ragged.AiRacing.Api;
+using Ragged.AiRacing.Core.Infrastructure.Database;
 using Serilog;
 using Serilog.Core;
 using Serilog.Events;
@@ -33,6 +38,8 @@ public class ApiFactory(ITestOutputHelper testOutputHelper) : WebApplicationFact
 {
 	private bool disposed;
 	private Logger logger;
+
+	protected virtual string EnvironmentName => "Development";
 
 	protected override void Dispose(bool disposing)
 	{
@@ -107,10 +114,18 @@ public class ApiFactory(ITestOutputHelper testOutputHelper) : WebApplicationFact
 				webBuilder =>
 				{
 					webBuilder.UseEnvironment(
-						"Development"); // Create a new environment to use its appSettings if you don't want to run against local/dev
+						EnvironmentName); // Create a new environment to use its appSettings if you don't want to run against local/dev
 					// Settings as Development is helpful if you have other code dependent on that environment.
 					webBuilder.UseContentRoot(".");
 					webBuilder.UseTestServer();
+					webBuilder.ConfigureAppConfiguration((_, configuration) =>
+					{
+						configuration.AddInMemoryCollection(new Dictionary<string, string>
+						{
+							["ConnectionStrings:Database"] = "Server=unused;Database=unused;",
+							["ApplicationInsights:ConnectionString"] = "InstrumentationKey=00000000-0000-0000-0000-000000000000",
+						});
+					});
 					webBuilder.ConfigureServices(services =>
 					{
 						services.TryAddEnumerable(ServiceDescriptor
@@ -119,6 +134,9 @@ public class ApiFactory(ITestOutputHelper testOutputHelper) : WebApplicationFact
 					webBuilder.UseStartup<Startup>();
 					webBuilder.ConfigureTestServices(services =>
 					{
+						services.Configure<TelemetryConfiguration>(options => options.DisableTelemetry = true);
+						services.RemoveAll<IGlobalConfiguration>();
+						services.AddHangfire(configuration => configuration.UseInMemoryStorage());
 						ConfigureDataContext(services);
 						ConfigureTestServices(services);
 					});
@@ -142,8 +160,8 @@ public class ApiFactory(ITestOutputHelper testOutputHelper) : WebApplicationFact
 	private void ConfigureDataContext(IServiceCollection services)
 	{
 		// Remove real DataContext
-		var descriptor = services.SingleOrDefault(d => d.ServiceType == typeof(DbContextOptions<DataContext>));
-		services.Remove(descriptor);
+		services.RemoveAll<DbContextOptions<DataContext>>();
+		services.RemoveAll<IDbContextOptionsConfiguration<DataContext>>();
 
 		var contextId = Guid.NewGuid().ToString();
 

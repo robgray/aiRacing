@@ -1,4 +1,4 @@
-﻿namespace Core.Infrastructure.User;
+﻿namespace Ragged.AiRacing.Core.Infrastructure.User;
 
 public interface IUserContext
 {

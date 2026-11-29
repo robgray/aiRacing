@@ -1,13 +1,11 @@
-﻿using Microsoft.AspNetCore.Builder;
-using Microsoft.AspNetCore.Cors.Infrastructure;
+﻿namespace Ragged.AiRacing.Api.Infrastructure.Options;
+
+using Microsoft.AspNetCore.Builder;
 using Microsoft.AspNetCore.HttpOverrides;
 using Microsoft.Extensions.Configuration;
 using Microsoft.Extensions.DependencyInjection;
 using Microsoft.Extensions.Options;
-
-namespace Api.Infrastructure.Options;
-
-using Core.Infrastructure.Database;
+using Ragged.AiRacing.Core.Infrastructure.Database;
 
 public static class OptionsStartup
 {
@@ -68,6 +66,7 @@ public static class OptionsStartup
     {
         services.AddValidateOnStartOptions<AuthenticationOptions>(AuthenticationOptions.Key);
         services.AddValidateOnStartOptions<ConnectionStringsOptions>(ConnectionStringsOptions.Key);
+        services.AddValidateOnStartOptions<ApplicationInsightsOptions>(ApplicationInsightsOptions.Key);
         
         return services;
     }

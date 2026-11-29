@@ -1,6 +1,6 @@
-﻿using Api.Features.Shared.Models;
+﻿namespace Ragged.AiRacing.Api.Features.Example.v1.Models;
 
-namespace Api.Features.Example.v1.Models;
+using Ragged.AiRacing.Api.Features.Shared.Models;
 
 public class ListExamplesRequest : PagedRequest
 {

@@ -1,11 +1,11 @@
-﻿namespace Api.Infrastructure.Mediator;
+﻿namespace Ragged.AiRacing.Api.Infrastructure.Mediator;
 
 using System;
 using System.Linq;
 using System.Text;
-using Core.Infrastructure.Mediator;
 using Microsoft.AspNetCore.Http;
 using Microsoft.AspNetCore.Mvc;
+using Ragged.AiRacing.Core.Infrastructure.Mediator;
 using IResult = Core.Infrastructure.Mediator.IResult;
 
 public static partial class ResultExtensions

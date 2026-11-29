@@ -1,4 +1,4 @@
-﻿namespace Core.Messaging.Messages;
+﻿namespace Ragged.AiRacing.Core.Messaging.Messages;
 
 using System;
 

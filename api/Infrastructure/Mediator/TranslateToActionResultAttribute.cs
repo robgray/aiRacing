@@ -1,8 +1,8 @@
-﻿namespace Api.Infrastructure.Mediator;
+﻿namespace Ragged.AiRacing.Api.Infrastructure.Mediator;
 
-using Core.Infrastructure.Mediator;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.AspNetCore.Mvc.Filters;
+using Ragged.AiRacing.Core.Infrastructure.Mediator;
 
 public class TranslateResultToActionResultAttribute : ActionFilterAttribute
 {

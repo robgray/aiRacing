@@ -1,19 +1,19 @@
-﻿namespace Api.Infrastructure.Mediator;
+﻿namespace Ragged.AiRacing.Api.Infrastructure.Mediator;
 
+#nullable disable
 using System;
 using System.Collections.Generic;
 using System.Linq;
 using System.Net;
 using System.Threading.Tasks;
-using Core.Infrastructure.Mediator;
-using Exceptions;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.AspNetCore.Mvc.ApiExplorer;
 using Microsoft.AspNetCore.Mvc.ApplicationModels;
 using Microsoft.AspNetCore.Mvc.Filters;
 using Microsoft.AspNetCore.Mvc.Routing;
+using Ragged.AiRacing.Api.Infrastructure.Mediator.Exceptions;
+using Ragged.AiRacing.Core.Infrastructure.Mediator;
 
-#nullable disable
 public class ResultConvention : IActionModelConvention
 {
     public const string RESULT_STATUS_MAP_PROP = "ResultStatusMap";

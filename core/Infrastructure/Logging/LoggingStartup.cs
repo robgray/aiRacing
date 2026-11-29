@@ -1,13 +1,13 @@
-﻿using System;
+﻿namespace Ragged.AiRacing.Core.Infrastructure.Logging;
+
+using System;
 using System.Reflection;
-using Core.Extensions;
 using Microsoft.ApplicationInsights.Extensibility;
 using Microsoft.Extensions.Configuration;
+using Ragged.AiRacing.Core.Extensions;
 using Serilog;
 using Serilog.Core;
 using Serilog.Events;
-
-namespace Core.Infrastructure.Logging;
 
 public static class LoggingStartup
 {

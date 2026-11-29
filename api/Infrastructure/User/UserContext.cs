@@ -1,11 +1,11 @@
-﻿namespace Api.Infrastructure.User;
+﻿namespace Ragged.AiRacing.Api.Infrastructure.User;
 
 using System;
 using System.Linq;
 using System.Security.Claims;
-using Core.Infrastructure.User;
 using Microsoft.AspNetCore.Http;
 using Microsoft.IdentityModel.JsonWebTokens;
+using Ragged.AiRacing.Core.Infrastructure.User;
 
 public class UserContext : IUserContext
 {

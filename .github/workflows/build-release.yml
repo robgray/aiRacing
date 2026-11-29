@@ -1,0 +1,96 @@
+﻿name: Build and Release
+
+on:
+  push:
+    branches:
+      - '**'
+    tags:
+      - '[0-9]*.[0-9]*.[0-9]*'
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: ${{ !startsWith(github.ref, 'refs/tags/') }}
+
+permissions:
+  contents: read
+  packages: write
+
+jobs:
+  build-release:
+    name: Build and Release 🏗️🐙
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+
+    steps:
+      - name: Checkout 🛒
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: Cache 📦
+        uses: actions/cache@v4
+        with:
+          path: ~/.nuget/packages
+          # Look to see if there is a cache hit for the corresponding requirements file
+          key: ${{ runner.os }}-nuget-${{ hashFiles('global.json', 'nuget.config', '**/*.csproj', '**/Directory.Packages.props') }}
+          restore-keys: |
+            ${{ runner.os }}-nuget
+
+      - name: Set up .NET
+        uses: actions/setup-dotnet@v4
+        with:
+          global-json-file: global.json
+
+      - name: Nuke 🚀
+        run: ./build.sh BuildTestRelease
+        env:
+          GITHUB_VALD_PACKAGES_PUBLISH_APIKEY: ${{ secrets.GITHUB_TOKEN }}
+          GITHUB_VALD_PACKAGES_PUBLISH_SERVERURL: https://nuget.pkg.github.com/${{ github.repository_owner }}/index.json
+
+      - name: Upload NuGet packages and symbols
+        if: ${{ !cancelled() }}
+        uses: actions/upload-artifact@v4
+        with:
+          name: nuget-packages
+          path: artifacts/nuget/*
+          if-no-files-found: error
+
+      - name: Verify published package consumption
+        if: startsWith(github.ref, 'refs/tags/')
+        shell: bash
+        run: |
+          consumer="$RUNNER_TEMP/package-consumer"
+          packages="$RUNNER_TEMP/consumer-packages"
+          nuget_config="$RUNNER_TEMP/nuget.config"
+          cat > "$nuget_config" <<'EOF'
+          <?xml version="1.0" encoding="utf-8"?>
+          <configuration>
+            <packageSources>
+              <clear />
+            </packageSources>
+          </configuration>
+          EOF
+          dotnet nuget add source https://api.nuget.org/v3/index.json \
+            --name nuget --configfile "$nuget_config"
+          dotnet nuget add source "$GITHUB_VALD_PACKAGES_READ_SERVERURL" \
+            --name ValdGitHubFeed \
+            --username "$GITHUB_VALD_PACKAGES_READ_USERNAME" \
+            --password "$GITHUB_VALD_PACKAGES_READ_PASSWORD" \
+            --store-password-in-clear-text --configfile "$nuget_config"
+          dotnet new classlib --framework net10.0 --no-restore --output "$consumer"
+          for package in artifacts/nuget/*.nupkg; do
+            package_id=$(basename "$package" ".${GITHUB_REF_NAME}.nupkg")
+            dotnet add "$consumer" package "$package_id" --version "$GITHUB_REF_NAME" --no-restore
+          done
+          dotnet restore "$consumer" --configfile "$nuget_config" \
+            --packages "$packages" --force --no-cache
+          dotnet build "$consumer" --configuration Release --no-restore
+          for package in artifacts/nuget/*.nupkg; do
+            package_id=$(basename "$package" ".${GITHUB_REF_NAME}.nupkg")
+            jq -e --arg source "$GITHUB_VALD_PACKAGES_READ_SERVERURL" '.source == $source' \
+              "$packages/${package_id,,}/${GITHUB_REF_NAME}/.nupkg.metadata"
+          done
+        env:
+          GITHUB_VALD_PACKAGES_READ_USERNAME: ${{ github.actor }}
+          GITHUB_VALD_PACKAGES_READ_PASSWORD: ${{ secrets.GITHUB_TOKEN }}
+          GITHUB_VALD_PACKAGES_READ_SERVERURL: https://nuget.pkg.github.com/${{ github.repository_owner }}/index.json

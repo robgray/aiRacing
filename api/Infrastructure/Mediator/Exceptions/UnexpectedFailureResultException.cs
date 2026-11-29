@@ -1,8 +1,8 @@
-﻿namespace Api.Infrastructure.Mediator.Exceptions;
+﻿namespace Ragged.AiRacing.Api.Infrastructure.Mediator.Exceptions;
 
 using System;
 using System.Collections.Generic;
-using Core.Infrastructure.Mediator;
+using Ragged.AiRacing.Core.Infrastructure.Mediator;
 
 internal class UnexpectedFailureResultsException : Exception
 {

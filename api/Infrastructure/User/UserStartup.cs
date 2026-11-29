@@ -1,8 +1,8 @@
-﻿namespace Api.Infrastructure.User;
+﻿namespace Ragged.AiRacing.Api.Infrastructure.User;
 
-using Core.Infrastructure.User;
 using Microsoft.AspNetCore.Http;
 using Microsoft.Extensions.DependencyInjection;
+using Ragged.AiRacing.Core.Infrastructure.User;
 
 public static class UserStartup
 {

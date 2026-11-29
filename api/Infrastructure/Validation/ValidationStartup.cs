@@ -1,8 +1,8 @@
-﻿using Core.Domain.Commands.Example;
+﻿namespace Ragged.AiRacing.Api.Infrastructure.Validation;
+
 using FluentValidation;
 using Microsoft.Extensions.DependencyInjection;
-
-namespace Api.Infrastructure.Validation;
+using Ragged.AiRacing.Core.Domain.Commands.Example;
 
 public static class ValidationStartup
 {

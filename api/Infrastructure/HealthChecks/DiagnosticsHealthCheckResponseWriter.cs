@@ -1,4 +1,4 @@
-﻿namespace Api.Infrastructure.HealthChecks;
+﻿namespace Ragged.AiRacing.Api.Infrastructure.HealthChecks;
 
 using System;
 using System.Collections.Generic;

@@ -1,8 +1,8 @@
-﻿using System;
+﻿namespace Ragged.AiRacing.Api.Infrastructure.Options;
+
+using System;
 using System.Collections.Generic;
 using Microsoft.Extensions.Options;
-
-namespace Api.Infrastructure.Options;
 
 public interface IOptionsValidator
 {

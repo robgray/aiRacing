@@ -1,18 +1,18 @@
-﻿using System;
+﻿namespace Ragged.AiRacing.Core.Infrastructure.Storage;
+
+using System;
 using Azure.Core;
 using Azure.Identity;
 using Azure.Security.KeyVault.Keys.Cryptography;
 using Azure.Storage;
 using Azure.Storage.Blobs;
 using Azure.Storage.Blobs.Specialized;
-using Core.Domain.Services;
-using Core.Infrastructure.KeyVault;
 using Microsoft.Extensions.Configuration;
 using Microsoft.Extensions.DependencyInjection;
 using Microsoft.Extensions.Options;
+using Ragged.AiRacing.Core.Domain.Services;
+using Ragged.AiRacing.Core.Infrastructure.KeyVault;
 using Serilog;
-
-namespace Core.Infrastructure.Storage;
 
 public static class StorageStartup
 {

@@ -1,4 +1,4 @@
-﻿namespace Api.Infrastructure;
+﻿namespace Ragged.AiRacing.Api.Infrastructure;
 
 using System.Text.Json;
 using System.Text.Json.Serialization;

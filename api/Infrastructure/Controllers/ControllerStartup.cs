@@ -1,7 +1,7 @@
-﻿using System.Text.Json.Serialization;
-using Microsoft.Extensions.DependencyInjection;
+﻿namespace Ragged.AiRacing.Api.Infrastructure.Controllers;
 
-namespace Api.Infrastructure.Controllers;
+using System.Text.Json.Serialization;
+using Microsoft.Extensions.DependencyInjection;
 
 public static class ControllerStartup
 {

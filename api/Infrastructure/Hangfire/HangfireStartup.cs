@@ -1,14 +1,14 @@
-﻿using System.Data.SqlClient;
-using Api.Infrastructure.Options;
-using Hangfire;
-using Hangfire.Dashboard.BasicAuthorization;
+﻿namespace Ragged.AiRacing.Api.Infrastructure.Hangfire;
+
+using System.Data.SqlClient;
+using global::Hangfire;
+using global::Hangfire.Dashboard.BasicAuthorization;
 using Microsoft.AspNetCore.Builder;
 using Microsoft.AspNetCore.Hosting;
 using Microsoft.Extensions.Configuration;
 using Microsoft.Extensions.DependencyInjection;
 using Microsoft.Extensions.Hosting;
-
-namespace Api.Infrastructure.Hangfire;
+using Ragged.AiRacing.Api.Infrastructure.Options;
 
 public static class HangfireStartup
 {

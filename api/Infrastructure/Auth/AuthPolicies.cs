@@ -1,4 +1,4 @@
-namespace Api.Infrastructure.Auth;
+namespace Ragged.AiRacing.Api.Infrastructure.Auth;
 
 public class AuthPolicies
 {

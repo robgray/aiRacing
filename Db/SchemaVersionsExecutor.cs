@@ -1,4 +1,4 @@
-﻿namespace Vald.TeleHab.Library.DatabaseUpdater;
+﻿namespace Ragged.AiRacing.Db;
 
 using System.Data;
 using System.Reflection;

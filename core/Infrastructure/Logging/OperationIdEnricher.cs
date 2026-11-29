@@ -1,11 +1,11 @@
-﻿using System;
+﻿namespace Ragged.AiRacing.Core.Infrastructure.Logging;
+
+using System;
 using System.Diagnostics;
 using Serilog;
 using Serilog.Configuration;
 using Serilog.Core;
 using Serilog.Events;
-
-namespace Core.Infrastructure.Logging;
 
 public class OperationIdEnricher : ILogEventEnricher
 {

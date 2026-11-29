@@ -29,7 +29,7 @@ steps:
 
 - task: Cache@2
   inputs:
-    key: 'nuget | "$(Agent.OS)" | **/*.csproj,!**/bin/**'
+    key: 'nuget | "$(Agent.OS)" | **/*.csproj,Directory.Packages.props,!**/bin/**'
     restoreKeys: |
         nuget | "$(Agent.OS)"
     path: $(NUGET_PACKAGES)

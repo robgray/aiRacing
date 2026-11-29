@@ -1,8 +1,7 @@
-﻿using System.ComponentModel.DataAnnotations;
-
-namespace Api.Features.Example.v1.Models;
+﻿namespace Ragged.AiRacing.Api.Features.Example.v1.Models;
 
 using System;
+using System.ComponentModel.DataAnnotations;
 
 public class UpdateExampleRequest
 {

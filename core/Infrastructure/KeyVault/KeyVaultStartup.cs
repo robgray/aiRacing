@@ -1,7 +1,7 @@
-﻿using Microsoft.Extensions.Configuration;
-using Microsoft.Extensions.DependencyInjection;
+﻿namespace Ragged.AiRacing.Core.Infrastructure.KeyVault;
 
-namespace Core.Infrastructure.KeyVault;
+using Microsoft.Extensions.Configuration;
+using Microsoft.Extensions.DependencyInjection;
 
 public static class KeyVaultStartup
 {

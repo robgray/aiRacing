@@ -1,15 +1,14 @@
-﻿namespace Core.Infrastructure.Database;
+﻿namespace Ragged.AiRacing.Core.Infrastructure.Database;
 
 using System;
 using System.Linq;
 using System.Reflection;
 using System.Threading;
 using System.Threading.Tasks;
-using Core.Domain.Models;
-using Core.Infrastructure.User;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.EntityFrameworkCore.Infrastructure;
-using Serilog;
+using Ragged.AiRacing.Core.Domain.Models;
+using Ragged.AiRacing.Core.Infrastructure.User;
 
 public class DataContext : DbContext
 {

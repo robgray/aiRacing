@@ -1,17 +1,17 @@
-﻿namespace Tests.Features.Example;
+﻿namespace Ragged.AiRacing.Tests.Features.Example.v1;
 
-using Api.Features.Example.v1.Models;
 using System;
 using System.Collections.Generic;
 using System.Threading.Tasks;
-using Core.Domain.Models;
-using Core.Domain.Queries.Shared;
-using Core.Infrastructure.Database;
 using FluentAssertions;
 using Flurl.Http;
 using Microsoft.AspNetCore.Http;
 using Microsoft.EntityFrameworkCore;
-using Plumbing;
+using Ragged.AiRacing.Api.Features.Example.v1.Models;
+using Ragged.AiRacing.Core.Domain.Models;
+using Ragged.AiRacing.Core.Domain.Queries.Shared;
+using Ragged.AiRacing.Core.Infrastructure.Database;
+using Ragged.AiRacing.Tests.Plumbing;
 using Xunit;
 using Xunit.Abstractions;
 

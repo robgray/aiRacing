@@ -1,8 +1,8 @@
-﻿using System;
+﻿namespace Ragged.AiRacing.Api.Infrastructure.Options;
+
+using System;
 using Microsoft.Extensions.DependencyInjection;
 using Microsoft.Extensions.Options;
-
-namespace Api.Infrastructure.Options;
 
 public class OptionsProvider : IOptionsProvider
 {

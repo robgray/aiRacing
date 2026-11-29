@@ -1,4 +1,4 @@
-﻿namespace Api.Features.Shared.Models;
+﻿namespace Ragged.AiRacing.Api.Features.Shared.Models;
 public class PagedRequest
 {
     public const int DefaultPageSize = 10;

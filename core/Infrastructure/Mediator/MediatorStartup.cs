@@ -1,4 +1,4 @@
-﻿namespace Core.Infrastructure.Mediator;
+﻿namespace Ragged.AiRacing.Core.Infrastructure.Mediator;
 
 using MediatR;
 using Microsoft.Extensions.DependencyInjection;

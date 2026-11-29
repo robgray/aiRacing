@@ -1,53 +1,53 @@
-﻿using Microsoft.AspNetCore.Builder;
+﻿namespace Ragged.AiRacing.Api.Infrastructure.ApiDocumentation;
+
+using System.Collections.Generic;
+using System.Threading.Tasks;
+using Microsoft.AspNetCore.Builder;
+using Microsoft.AspNetCore.Routing;
 using Microsoft.Extensions.DependencyInjection;
-using Microsoft.OpenApi.Models;
-using Swashbuckle.AspNetCore.SwaggerUI;
+using Microsoft.OpenApi;
+using Scalar.AspNetCore;
 
-namespace Api.Infrastructure.Swagger;
-
-public static class SwaggerStartup
+public static class ApiDocumentationStartup
 {
-    public static IServiceCollection AddCustomSwagger(this IServiceCollection services)
+    public static IServiceCollection AddCustomOpenApi(this IServiceCollection services)
     {
-        services.AddSwaggerGen(c =>
+        services.AddOpenApi("v1", options =>
         {
-            c.SwaggerDoc("v1", new OpenApiInfo { Title = "api", Version = "v1" });
-            c.AddSecurityDefinition("Bearer", new OpenApiSecurityScheme {
-                In = ParameterLocation.Header, 
-                Description = "Please insert 'Bearer ' and the then JWT into the field",
-                Name = "Authorization",
-                Type = SecuritySchemeType.ApiKey 
-            });
-            c.AddSecurityRequirement(new OpenApiSecurityRequirement {
-                { 
-                    new OpenApiSecurityScheme 
-                    { 
-                        Reference = new OpenApiReference 
-                        { 
-                            Type = ReferenceType.SecurityScheme,
-                            Id = "Bearer" 
-                        } 
-                    },
-                    new string[] { } 
-                } 
+            options.AddDocumentTransformer((document, _, _) =>
+            {
+                document.Info = new OpenApiInfo { Title = "api", Version = "v1" };
+                document.Components ??= new OpenApiComponents();
+                document.Components.SecuritySchemes = new Dictionary<string, IOpenApiSecurityScheme>
+                {
+                    ["Bearer"] = new OpenApiSecurityScheme
+                    {
+                        Type = SecuritySchemeType.Http,
+                        Scheme = "bearer",
+                        BearerFormat = "JWT",
+                        Description = "Provide a JWT bearer token in the Authorization header."
+                    }
+                };
+                document.Security = new List<OpenApiSecurityRequirement>
+                {
+                    new()
+                    {
+                        [new OpenApiSecuritySchemeReference("Bearer", document)] = new List<string>()
+                    }
+                };
+
+                return Task.CompletedTask;
             });
         });
 
         return services;
     }
 
-    public static IApplicationBuilder UseCustomSwagger(this IApplicationBuilder app)
+    public static IEndpointRouteBuilder MapCustomApiDocumentation(this IEndpointRouteBuilder endpoints)
     {
-        app.UseSwagger();
-        app.UseSwaggerUI(c =>
-        {
-            c.SwaggerEndpoint("/swagger/v1/swagger.json", "api v1");
-            c.RoutePrefix = string.Empty;
-            c.DocExpansion(DocExpansion.List);
-            c.DefaultModelExpandDepth(3);
-            c.DefaultModelsExpandDepth(0);
-        });
-        
-        return app;
+        endpoints.MapOpenApi("/openapi/v1.json");
+        endpoints.MapScalarApiReference("/", options => options.WithOpenApiRoutePattern("/openapi/v1.json"));
+
+        return endpoints;
     }
 }

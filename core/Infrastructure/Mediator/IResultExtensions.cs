@@ -1,4 +1,4 @@
-﻿namespace Core.Infrastructure.Mediator;
+﻿namespace Ragged.AiRacing.Core.Infrastructure.Mediator;
 
 public static class IResultExtensions
 {

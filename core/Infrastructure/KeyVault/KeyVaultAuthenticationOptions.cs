@@ -1,6 +1,6 @@
-﻿using System.ComponentModel.DataAnnotations;
+﻿namespace Ragged.AiRacing.Core.Infrastructure.KeyVault;
 
-namespace Core.Infrastructure.KeyVault;
+using System.ComponentModel.DataAnnotations;
 
 public class KeyVaultOptions
 {

@@ -1,4 +1,4 @@
-﻿namespace Core.Infrastructure.Database;
+﻿namespace Ragged.AiRacing.Core.Infrastructure.Database;
 
 using System.ComponentModel.DataAnnotations;
 

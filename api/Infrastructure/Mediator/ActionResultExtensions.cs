@@ -1,11 +1,11 @@
-﻿namespace Api.Infrastructure.Mediator;
-
-using AutoMapper;
-using Core.Extensions;
-using Core.Infrastructure.Mediator;
-using Microsoft.AspNetCore.Mvc;
+﻿namespace Ragged.AiRacing.Api.Infrastructure.Mediator;
 
 #nullable disable
+using AutoMapper;
+using Microsoft.AspNetCore.Mvc;
+using Ragged.AiRacing.Core.Extensions;
+using Ragged.AiRacing.Core.Infrastructure.Mediator;
+
 /// <summary>
 /// Extensions to support converting Result to an ActionResult
 /// </summary>
